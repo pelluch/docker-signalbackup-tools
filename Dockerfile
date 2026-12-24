@@ -1,6 +1,6 @@
 # Upstream tags YYYYMMDD, and YYYYMMDD-N for a same-day re-cut.
 # renovate: datasource=github-tags depName=bepaald/signalbackup-tools
-ARG SBT_REF=20261102-1
+ARG SBT_REF=20261224
 
 # digest pinned so Renovate raises a PR whenever trixie-slim is republished
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build

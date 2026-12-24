@@ -7,7 +7,7 @@ FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a63
 ARG SBT_REF
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential cmake git ca-certificates libssl-dev libsqlite3-dev \
+      build-essential cmake git ca-certificates libssl-dev libsqlite3-dev zlib1g-dev \
   && rm -rf /var/lib/apt/lists/*
 
 # cap compile parallelism by available RAM
@@ -30,7 +30,7 @@ LABEL org.opencontainers.image.source="https://github.com/bepaald/signalbackup-t
 LABEL org.opencontainers.image.version="${SBT_REF}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      libssl3 libsqlite3-0 \
+      libssl3 libsqlite3-0 zlib1g \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /src/build/signalbackup-tools /usr/local/bin/signalbackup-tools
